@@ -18,6 +18,9 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+
+const PORT =  process.env.PORT || 3001;
+
 app.use("/api-doc", SwaggerUi.serve, SwaggerUi.setup(swaggerOptions));
 
 app.get("/", (req, res) => {
@@ -47,6 +50,6 @@ app.use("/user", userRouter);
 app.use("/doctor", doctorRoute);
 app.use("/admin", adminRouter);
 
-app.listen(3001, () => {
-  console.log("connect");
+app.listen(PORT, () => {
+  console.log(`Server is running on port ${PORT}`);
 });
